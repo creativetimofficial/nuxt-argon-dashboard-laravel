@@ -6,6 +6,7 @@
     "noUnusedParameters": false,
   },
   "types": [
+    "node",
     "vue-sweetalert2"
   ],
 }
