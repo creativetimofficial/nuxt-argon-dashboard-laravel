@@ -1,6 +1,7 @@
 // https://v3.nuxtjs.org/api/configuration/nuxt.config
 export default defineNuxtConfig({
   ssr: false,
+  compatibilityDate: "2024-04-03",
   app: {
     head: {
       title: "Nuxt Argon Dashboard 2 Laravel by Creative Tim & UPDIVISION",
@@ -26,11 +27,6 @@ export default defineNuxtConfig({
       script: [
         {
           type: "text/javascript",
-          src: "https://kit.fontawesome.com/42d5adcbca.js",
-          async: true,
-        },
-        {
-          type: "text/javascript",
           src: "https://buttons.github.io/buttons.js",
           async: true,
         },
@@ -40,7 +36,7 @@ export default defineNuxtConfig({
 
   components: {
     global: true,
-    dirs: ["~/components/icons", "~/components"],
+    dirs: ["~/components/Icons", "~/components"],
   },
   imports: {
     autoImport: true,

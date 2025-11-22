@@ -1,0 +1,5 @@
+enable-pre-post-scripts=true
+scripts-prepend-node-path=true
+ignore-scripts=false
+node-linker=hoisted
+

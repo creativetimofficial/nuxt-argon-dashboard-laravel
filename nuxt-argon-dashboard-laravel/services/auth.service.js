@@ -17,6 +17,10 @@ const login = async (email, password) => {
 
     const response = await useFetch(`${apiBaseUrl}/login`, {
       method: "POST",
+      headers: {
+        "Content-Type": "application/vnd.api+json",
+        Accept: "application/vnd.api+json",
+      },
       body,
     });
 
@@ -26,11 +30,15 @@ const login = async (email, password) => {
       if (process.client) {
         localStorage.setItem("authToken", access_token);
       }
+    } else if (response?.error?.value) {
+      const errorData = response.error.value.data || response.error.value;
+      const errorMessage = errorData?.detail || errorData?.message || "Invalid credentials!";
+      throw new Error(errorMessage);
     } else {
       throw new Error("Invalid credentials!");
     }
   } catch (error) {
-    throw new Error(error.message);
+    throw new Error(error.message || "Login failed");
   }
 };
 

@@ -17,9 +17,13 @@ class JsonApi
      */
     public function handle(Request $request, Closure $next)
     {
-        if ($request->has('data')) {
+        $jsonData = $request->json()->all();
+        
+        if (isset($jsonData['data']) && isset($jsonData['data']['attributes'])) {
+            $input = $jsonData['data']['attributes'];
+            $request->merge($input);
+        } elseif ($request->has('data')) {
             $input = $request->data['attributes'];
-
             $request->replace($input);
         }
 
